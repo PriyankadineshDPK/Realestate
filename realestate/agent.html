@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Buda:wght@300&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Inika:wght@400;700&family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=REM:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=SUSE:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+/*Navbar*/
+.navbar {
+    background-color: #DBE0E5; 
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #c2c6ca;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: #024CF8;
+}
+
+.nav-links a.active {
+    color: #024CF8;
+    border-bottom: 2px solid #024CF8;
+}
+
+.btn-properties {
+    background-color: #024CF8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-properties:hover {
+    background-color: #0041c2;
+}
+
+.nav-toggle { display: none; }
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #DBE0E5;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+        font-weight: bold;
+        color: #024CF8;
+    }
+    
+    .nav-toggle-label::before {
+        content: 'MENU ☰';
+    }
+
+    .nav-cta {
+        display: none; 
+    }
+}
+.container {
+    
+margin-top: 0px;
+    background-color: #DBE0E5;
+}
+
+h1 { font-size: 2rem; margin-bottom: 20px; }
+h2 { font-size: 1.5rem; margin-top: 40px; }
+h3 { font-size: 1rem; color: #111; margin-bottom: 10px; }
+
+input, select {
+    width: 30%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-size: 14px;
+}
+
+.main-search { width: 90%; }
+.agent-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-start;
+    margin-top: 20px;
+    flex-wrap: wrap; 
+}
+
+.agent-card {
+    text-align: center;
+    flex: 1;
+    min-width: 150px; 
+    max-width: 200px;
+}
+
+.agent-card img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    background-color: #ddd;
+}
+
+.agent-info strong { display: block; margin-bottom: 4px; }
+.agent-info p { font-size: 0.85rem; color: #666; margin: 0; }
+
+@media (max-width: 768px) {
+    .agent-grid {
+        justify-content: center; 
+    }
+    
+    .agent-card {
+        flex: 0 0 45%; 
+    }
+}
+
+@media (max-width: 480px) {
+    .agent-card {
+        flex: 0 0 90%; 
+    }
+}
+body{
+    background-color: #DBE0E5;
+}
+
+/* Footer  */
+
+.main-footer {
+    background-color: #abcbec;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.social-icons a {
+    color: var(--text-color);
+    margin: 0 15px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #555;
+}
+@media(max-width:760px)
+{
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}  
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-icon">■</span>
+            <span class="logo-text">FindHome</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/properties.html" >Properties</a></li>
+            <li><a href="http://127.0.0.1:5500/buy.html">Buy</a></li>
+            <li><a href="http://127.0.0.1:5500/rent.html">Rent</a></li>
+            <li><a href="http://127.0.0.1:5500/agent.html"class="active">Agent</a></li>
+            <li><a href="http://127.0.0.1:5500/about.html">About</a></li>
+            <li><a href="http://127.0.0.1:5500/contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="http://127.0.0.1:5500/viewproperties.html" class="btn-properties">View Properties</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <h1>Find an agent</h1>
+    
+    <div class="search-section">
+        <input type="text" class="main-search" placeholder="🔍 City, neighborhood, address, agent name">
+    </div>
+
+    <div class="filter-row">
+        <div class="filter-group">
+            <h3>Find an agent by name</h3>
+            <input type="text" placeholder="Agent name">
+        </div>
+    </div>
+
+    <div class="filter-row">
+        <div class="filter-group">
+            <h3>Browse agents by location</h3>
+            <select>
+                <option value="">Select state</option>
+            </select><br>
+            <select>
+                <option value="">Select country</option>
+            </select>
+        </div>
+    </div>
+
+    <h2>Featured agents</h2>
+    <div class="agent-grid">
+        <div class="agent-card">
+            <img src="Depth 8, Frame 1.jpg" alt="Ethan Carter">
+            <div class="agent-info">
+                <strong>Ethan Carter</strong>
+                <p>10 years of experience</p>
+            </div>
+        </div>
+        <div class="agent-card">
+            <img src="sophia.jpg" alt="Sophia Bennett">
+            <div class="agent-info">
+                <strong>Sophia Bennett</strong>
+                <p>8 years of experience</p>
+            </div>
+        </div>
+        <div class="agent-card">
+            <img src="Depth 8, Frame 3.jpg" alt="Liam Harper">
+            <div class="agent-info">
+                <strong>Liam Harper</strong>
+                <p>12 years of experience</p>
+            </div>
+        </div>
+        <div class="agent-card">
+            <img src="Depth 8, Frame 4.jpg" alt="Olivia Hayes">
+            <div class="agent-info">
+                <strong>Olivia Hayes</strong>
+                <p>6 years of experience</p>
+            </div>
+        </div>
+        <div class="agent-card">
+            <img src="Depth 8, Frame 5.jpg" alt="Noah Foster">
+            <div class="agent-info">
+                <strong>Noah Foster</strong>
+                <p>9 years of experience</p>
+            </div>
+        </div>
+        <div class="agent-card">
+            <img src="ava.jpg" alt="Ava Morgan">
+            <div class="agent-info">
+                <strong>Ava Morgan</strong>
+                <p>7 years of experience</p>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.querySelector('.main-search').addEventListener('keyup', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    const agents = document.querySelectorAll('.agent-card');
+
+    agents.forEach(agent => {
+        const name = agent.querySelector('strong').innerText.toLowerCase();
+        if (name.includes(searchTerm)) {
+            agent.style.display = "block";
+        } else {
+            agent.style.display = "none";
+        }
+    });
+});
+</script>
+<footer class="main-footer">
+        <nav class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2023 FindHome. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const btn = this.querySelector('.submit-btn');
+    const originalText = btn.textContent;
+      btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+    setTimeout(() => {
+        alert('Thank you! Your message has been sent to the FindHome team.');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        this.reset();
+    }, 1500);
+});
+    </script>
+</body>
+</html>

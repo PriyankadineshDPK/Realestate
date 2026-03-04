@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Buda:wght@300&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Inika:wght@400;700&family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=REM:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=SUSE:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+/*Navbar*/
+.navbar {
+    background-color: #DBE0E5; 
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #d7dadc;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: #024CF8;
+}
+
+.nav-links a.active {
+    color: #024CF8;
+    border-bottom: 2px solid #024CF8;
+}
+
+.btn-properties {
+    background-color: #024CF8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-properties:hover {
+    background-color: #0041c2;
+}
+
+.nav-toggle { display: none; }
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #DBE0E5;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+        font-weight: bold;
+        color: #024CF8;
+    }
+    
+    .nav-toggle-label::before {
+        content: 'MENU ☰';
+    }
+
+    .nav-cta {
+        display: none; 
+    }
+}
+.container {
+ 
+
+    background-color: #DBE0E5;
+}
+
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    background-color: #DBE0E5;
+}
+
+.hero-image img {
+    width: 80%;
+    border-radius: 8px;
+    height: 400px;
+    object-fit: cover;
+}
+
+.listing-header h1 { margin: 20px 0 5px; font-size: 2.5rem; }
+.actions { margin-top: 20px; display: flex; gap: 10px; }
+
+.btn {
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+}
+
+.btn-primary { background: #024CF8; color: white; }
+.btn-secondary { background: white; border: 1px solid #ccc; }
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.item span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.amenities-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.amenities-list li::before {
+    content: "■";
+    color:#024CF8;
+    margin-right: 10px;
+}
+
+.map-container img {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+
+@media (min-width: 768px) {
+    .overview-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .amenities-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* Footer  */
+.main-footer {
+    background-color: #abcbec;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.social-icons a {
+    color: var(--text-color);
+    margin: 0 15px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #555;
+}
+@media(max-width:760px)
+{
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}  
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-icon">■</span>
+            <span class="logo-text">FindHome</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/properties.html" >Properties</a></li>
+            <li><a href="http://127.0.0.1:5500/buy.html"class="active">Buy</a></li>
+            <li><a href="http://127.0.0.1:5500/rent.html">Rent</a></li>
+            <li><a href="http://127.0.0.1:5500/agent.html">Agent</a></li>
+            <li><a href="http://127.0.0.1:5500/about.html">About</a></li>
+            <li><a href="http://127.0.0.1:5500/contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="http://127.0.0.1:5500/viewproperties.html" class="btn-properties">View Properties</a>
+        </div>
+    </div>
+</nav>
+    <header class="breadcrumb">
+        Home / <strong>123 Maple Street</strong>
+    </header>
+
+    <main class="container">
+        <div class="hero-image">
+            <img src="Depth 6, Frame 0 (1).jpg" alt="Property Header">
+        </div>
+
+        <section class="listing-header">
+            <h1>$850,000</h1>
+            <p>123 Maple Street, Anytown, CA 91234</p>
+            <div class="actions">
+                <a href="http://127.0.0.1:5500/contact.html"><button class="btn btn-primary">Contact Agent</button></a>
+                <button class="btn btn-secondary">Book Visit</button>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="section">
+            <h2>Property Overview</h2>
+            <div class="overview-grid">
+                <div class="item"><span>Property Type</span><strong>Single Family Home</strong></div>
+                <div class="item"><span>Bedrooms</span><strong>4</strong></div>
+                <div class="item"><span>Bathrooms</span><strong>3</strong></div>
+                <div class="item"><span>Size</span><strong>2,500 sq ft</strong></div>
+                <div class="item"><span>Year Built</span><strong>2015</strong></div>
+                <div class="item"><span>Parking</span><strong>2-Car Garage</strong></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Amenities</h2>
+            <ul class="amenities-list">
+                <li>Central Air Conditioning</li>
+                <li>Fireplace</li>
+                <li>Hardwood Floors</li>
+                <li>Stainless Steel Appliances</li>
+                <li>Walk-in Closet</li>
+                <li>Backyard</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Description</h2>
+            <p class="description-text">
+                Welcome to this stunning 4-bedroom, 3-bathroom single-family home located in the desirable Anytown neighborhood. Built in 2015, this property boasts 2,500 sq ft of living space, featuring a modern kitchen with stainless steel appliances...
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Location</h2>
+            <div class="map-container">
+                <img src="map.jpg" alt="Map Location">
+            </div>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const contactBtn = document.querySelector('.btn-primary');
+    
+    contactBtn.addEventListener('click', () => {
+        alert('Connecting you with an agent...');
+    });
+    console.log("Property page loaded for 123 Maple Street.");
+});
+    </script>
+<footer class="main-footer">
+        <nav class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2023 FindHome. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const btn = this.querySelector('.submit-btn');
+    const originalText = btn.textContent;
+      btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+    setTimeout(() => {
+        alert('Thank you! Your message has been sent to the FindHome team.');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        this.reset();
+    }, 1500);
+});
+    </script>
+</body>
+</html>

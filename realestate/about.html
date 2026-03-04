@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Buda:wght@300&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Inika:wght@400;700&family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=REM:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=SUSE:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+/*Navbar*/
+.navbar {
+    background-color: #DBE0E5; 
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #DBE0E5;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: #024CF8;
+}
+
+.nav-links a.active {
+    color: #024CF8;
+    border-bottom: 2px solid #024CF8;
+}
+
+.btn-properties {
+    background-color: #024CF8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-properties:hover {
+    background-color: #0041c2;
+}
+
+.nav-toggle { display: none; }
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #DBE0E5;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+        font-weight: bold;
+        color: #024CF8;
+    }
+    
+    .nav-toggle-label::before {
+        content: 'MENU ☰';
+    }
+
+    .nav-cta {
+        display: none; 
+    }
+}
+body{
+    background-color: #DBE0E5;
+}
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background: #DBE0E5; 
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--heading-color);
+}
+
+.divider {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--heading-color);
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.list-items {
+    list-style: none;
+    margin-left: 10px;
+}
+
+.list-items li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px;
+}
+.list-items li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Footer  */
+
+.main-footer {
+    background-color: #b0c9e2;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.social-icons a {
+    color: var(--text-color);
+    margin: 0 15px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #555;
+    text-align: center;
+}
+@media(max-width:760px)
+{
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}  
+
+</style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-icon">■</span>
+            <span class="logo-text">FindHome</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/properties.html" >Properties</a></li>
+            <li><a href="http://127.0.0.1:5500/buy.html">Buy</a></li>
+            <li><a href="http://127.0.0.1:5500/rent.html">Rent</a></li>
+            <li><a href="http://127.0.0.1:5500/agent.html">Agent</a></li>
+            <li><a href="http://127.0.0.1:5500/about.html"class="active">About</a></li>
+            <li><a href="http://127.0.0.1:5500/contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="http://127.0.0.1:5500/viewproperties.html" class="btn-properties">View Properties</a>
+        </div>
+    </div>
+</nav>
+<main class="container">
+        <header class="hero">
+            <h1>About FindHome</h1>
+            <p>At FindHome, we're more than just a real estate platform; we're your trusted partner in finding the perfect place to call home. With a rich history spanning over a decade, we've been dedicated to connecting individuals and families with their dream properties. Our journey began with a simple vision: to simplify the real estate process and make it accessible to everyone. Today, we stand as a leading force in the industry, driven by our commitment to excellence, integrity, and innovation.</p>
+        </header>
+
+      <section class="section">
+            <h2>Our Story</h2>
+            <p>Founded in 2010 by Sarah Johnson, FindHome emerged from a desire to revolutionize the real estate landscape. Sarah, a seasoned real estate professional, recognized the need for a platform that prioritized transparency, efficiency, and customer satisfaction. With a small team of passionate individuals, FindHome embarked on a mission to redefine the home-buying and selling experience. Over the years, we've grown exponentially, expanding our services and reach while staying true to our core values.</p>
+        </section>
+
+        <section class="section">
+            <h2>Our Mission & Values</h2>
+            <p>At FindHome, our mission is to empower individuals to make informed real estate decisions with confidence. We believe in providing unparalleled service, fostering trust, and building lasting relationships with our clients. Our values serve as the guiding principles that shape our actions and interactions:</p>
+            
+            <ul class="list-items">
+                <li><strong>Integrity:</strong> We uphold the highest ethical standards in all our dealings, ensuring honesty and transparency.</li>
+                <li><strong>Excellence:</strong> We strive for excellence in every aspect of our work, from property listings to customer support.</li>
+                <li><strong>Innovation:</strong> We embrace innovation and leverage technology to enhance the real estate experience.</li>
+                <li><strong>Collaboration:</strong> We foster a collaborative environment, working together to achieve common goals and deliver exceptional results.</li>
+                <li><strong>Customer-Centricity:</strong> We prioritize the needs and aspirations of our clients, putting their interests first.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Achievements</h2>
+            <p>Throughout our journey, FindHome has achieved numerous milestones and accolades, solidifying our position as a trusted leader in the real estate industry. Some of our notable achievements include:</p>
+            
+            <ul class="list-items">
+                <li>Facilitated successful transactions for thousands of satisfied clients.</li>
+                <li>Received industry recognition for innovation and customer service excellence.</li>
+                <li>Expanded our network of partner agents and brokers nationwide.</li>
+                <li>Implemented cutting-edge technology to streamline the real estate process.</li>
+                <li>Contributed to community development through various initiatives and partnerships.</li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.section, .hero');
+
+    const revealOnScroll = () => {
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+            const triggerPoint = window.innerHeight - 100;
+
+            if (sectionTop < triggerPoint) {
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            }
+        });
+    };
+    sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'all 0.6s ease-out';
+    });
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); 
+});
+    </script>
+
+    <footer class="main-footer">
+        <nav class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2023 FindHome. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const btn = this.querySelector('.submit-btn');
+    const originalText = btn.textContent;
+    
+    btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+
+    setTimeout(() => {
+        alert('Thank you! Your message has been sent to the FindHome team.');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        this.reset();
+    }, 1500);
+});
+    </script>
+</body>
+</html>

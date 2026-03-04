@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Buda:wght@300&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Inika:wght@400;700&family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=REM:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=SUSE:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+/*Navbar*/
+.navbar {
+    background-color: #DBE0E5; 
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #DBE0E5;
+}
+
+.nav-container {
+  
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.logo-icon {
+    font-size: 1.4rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: #024CF8;
+}
+
+.nav-links a.active {
+    color: #024CF8;
+    border-bottom: 2px solid #024CF8;
+}
+
+.btn-properties {
+    background-color: #024CF8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.btn-properties:hover {
+    background-color: #0041c2;
+}
+
+.nav-toggle { display: none; }
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #DBE0E5;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+        font-weight: bold;
+        color: #024CF8;
+    }
+    
+    .nav-toggle-label::before {
+        content: 'MENU ☰';
+    }
+
+    .nav-cta {
+        display: none; 
+    }
+}
+body{
+    background-color: #DBE0E5;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+    height: 60vh;
+    background: url("Depth\ 6\,\ Frame\ 0.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    max-width: 1800px;
+    margin-left: 50px;
+}
+
+.hero-content h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+.search-container {
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    margin-top: 20px;
+    width: 90%;
+    max-width: 600px;
+    margin-inline: auto;
+}
+
+.search-container input {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    outline: none;
+}
+
+.search-btn {
+    background: #0056b3;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.section { margin-top: 40px; }
+.section h2 { margin-bottom: 20px; }
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img, .split-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card-info h3 { font-size: 1rem; margin-top: 10px; }
+.card-info p { font-size: 0.85rem; color: #666; }
+
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.split-card h3 { margin-top: 10px; }
+.split-card p { color: #666; font-size: 0.9rem; }
+
+@media (max-width: 768px) {
+    .property-grid, .split-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        background: transparent;
+    }
+    
+    .search-container input {
+        background: white;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+}
+
+body{
+    background-color: #DBE0E5;
+}
+.why-choose-us {
+    
+    padding: 80px 0;
+}
+
+.section-subtitle {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    max-width: 500px;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.icon-box {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.feature-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+.cta-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: white;
+}
+
+.cta-section h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.cta-section p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    background-color: #1e90ff; 
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.primary-btn:hover {
+    background-color: #0077ed;
+}
+
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+/* Footer  */
+.main-footer {
+    background-color: #abcbec;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.social-icons a {
+    color: var(--text-color);
+    margin: 0 15px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: #555;
+}
+@media(max-width:760px)
+{
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}  
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <span class="logo-icon">■</span>
+            <span class="logo-text">FindHome</span>
+        </div>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-toggle-label">
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="http://127.0.0.1:5500/home.html"class="active">Home</a></li>
+            <li><a href="http://127.0.0.1:5500/properties.html" >Properties</a></li>
+            <li><a href="http://127.0.0.1:5500/buy.html">Buy</a></li>
+            <li><a href="http://127.0.0.1:5500/rent.html">Rent</a></li>
+            <li><a href="http://127.0.0.1:5500/agent.html">Agent</a></li>
+            <li><a href="http://127.0.0.1:5500/about.html">About</a></li>
+            <li><a href="http://127.0.0.1:5500/contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="http://127.0.0.1:5500/viewproperties.html" class="btn-properties">View Properties</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+        <div class="hero-content">
+            <h1>Find your dream home</h1>
+            <p>Explore a wide range of properties for sale and rent in your desired location.</p>
+            <div class="search-container">
+                <input type="text" placeholder="Enter an address, neighborhood, city, or ZIP code">
+                <a href="http://127.0.0.1:5500/properties.html" class="search-btn">Search</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Featured Properties</h2>
+            <div class="property-grid">
+                <a href="#" class="card">
+                    <img src="Depth 7, Frame 1.jpg" alt="Luxury Home">
+                    <div class="card-info">
+                        <h3>Luxury Home in the Hills</h3>
+                        <p>5 beds • 4 baths • 4,500 sq ft</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <img src="Depth 7, Frame 2.jpg" alt="Cozy Apartment">
+                    <div class="card-info">
+                        <h3>Cozy Apartment in the City</h3>
+                        <p>2 beds • 2 baths • 1,200 sq ft</p>
+                    </div>
+                </a>
+                <a href="#" class="card">
+                    <img src="Depth 7, Frame 3.jpg" alt="Family House">
+                    <div class="card-info">
+                        <h3>Family House with a Garden</h3>
+                        <p>4 beds • 3 baths • 2,800 sq ft</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Buy or Rent</h2>
+            <div class="split-grid">
+                <div class="split-card">
+                    <img src="Depth 7, Frame 4.jpg" alt="Buy">
+                    <h3>Buy</h3>
+                    <p>Find your perfect home to buy</p>
+                </div>
+                <div class="split-card">
+                    <img src="Depth 7, Frame 5.jpg" alt="Rent">
+                    <h3>Rent</h3>
+                    <p>Explore rental properties in your area</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        document.querySelector('.search-btn').addEventListener('click', function(e) {
+    const query = document.querySelector('.search-container input').value;
+    if(!query) {
+        e.preventDefault();
+        alert("Please enter a location to search!");
+    } else {
+        console.log("Searching for: " + query);
+    }
+});
+    </script>
+    <section class="why-choose-us">
+    <div class="container">
+        <p class="section-subtitle">Why Choose Us?</p>
+        <h2 class="section-title">Your Trusted Real Estate Partner</h2>
+        <p class="section-description">
+            We are committed to providing exceptional service and helping you achieve your real estate goals.
+        </p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-search"></i></div>
+                <h3>Extensive Property Listings</h3>
+                <p>Access a vast database of properties for sale and rent, with detailed information and high-quality images.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-home"></i></div>
+                <h3>Expert Guidance</h3>
+                <p>Our experienced team of real estate professionals is here to assist you every step of the way.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fas fa-users"></i></div>
+                <h3>Trusted by Thousands</h3>
+                <p>Join our community of satisfied clients who have successfully found their dream homes with us.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Find Your Dream Home?</h2>
+        <p>Get in touch with our team today to start your property search.</p>
+        <button id="contactBtn" class="primary-btn">Contact Us</button>
+    </div>
+</section>
+<script>
+    // Function to handle the Contact Us button click
+document.addEventListener('DOMContentLoaded', () => {
+    const contactBtn = document.getElementById('contactBtn');
+
+    contactBtn.addEventListener('click', () => {
+        // You could open a modal or scroll to a footer contact form
+        alert('Thank you for your interest! A contact form will open shortly.');
+        
+        // Example: Smooth scroll to a contact section if you had one
+        // document.querySelector('#contact-form').scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+  <footer class="main-footer">
+        <nav class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+        </nav>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2023 FindHome. All rights reserved.</p>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const btn = this.querySelector('.submit-btn');
+    const originalText = btn.textContent;
+      btn.textContent = 'Sending...';
+    btn.style.opacity = '0.7';
+    btn.disabled = true;
+    setTimeout(() => {
+        alert('Thank you! Your message has been sent to the FindHome team.');
+        btn.textContent = originalText;
+        btn.style.opacity = '1';
+        btn.disabled = false;
+        this.reset();
+    }, 1500);
+});
+    </script>
+</body>
+</html>
